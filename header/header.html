@@ -1,0 +1,183 @@
+<template>
+    <div class="header">
+    <div class="top-bar">
+        <div class="left-content">
+            <h1>Hot topic</h1>
+            <div class="offer-band">
+                <span>30 % - 50 % OFF siteWide | Black Friday Early Access Starts Now</span>
+            </div>
+        </div>
+
+        <button class="cart-btn" onclick={openCart}>Cart ({cartCount})</button>
+    </div>
+
+    <div class="search-container">
+        <input type="text" class="search-box" placeholder="Online % in-Store">
+    </div>
+
+    <div class="row">
+        <a>black friday</a>
+        <a>pop culture</a>
+        <a>holiday</a>
+        <a>new</a>
+        <a>girls</a>
+        <a>plus</a>
+        <a>guys</a>
+        <a>tees</a>
+        <a>backpacks & bags</a>
+        <a>Accessories</a>
+        <a>home</a>
+        <a>band merch</a>
+        <a>toys & collection</a>
+        <a>sales</a>
+    </div>
+    </div>
+
+    <div class="offer-section">
+    <div class="advertisement">
+        <h3 class="advertisement-head">Ending Soon</h3>
+        <h3>Early Access Black Friday</h3>
+    </div>
+
+    <div class="sub-container">
+        <div class="sub-add">Buy One Get One 10% hoodies & sweater</div>
+        <div class="sub-add">|</div>
+        <div class="sub-add">30 - 50% Offer</div>
+        <div class="sub-add">|</div>
+        <div class="sub-add">Bonus Deal $15 tees shop</div>
+    </div>
+
+    <div class="add-buttons">
+        <div class="sub-buttons">shop 30% - 50 % </div>
+        <div class="sub-buttons">Shop bogo $10</div>
+        <div class="sub-buttons">Shop $15 tees</div>
+    </div>
+    </div>
+
+    <div class="marquee">
+    <div class="marquee-content">
+        <div class="names-title">Stranger Things</div>
+        <div class="names-title">Wicked</div>
+        <div class="names-title">Anime</div>
+        <div class="names-title">KPOP Demons Hunter</div>
+        <div class="names-title">Coraline</div>
+        <div class="names-title">Lilo and Stitch</div>
+
+        <!-- DUPLICATE ITEMS for infinite loop -->
+        <div class="names-title">Stranger Things</div>
+        <div class="names-title">Wicked</div>
+        <div class="names-title">Anime</div>
+        <div class="names-title">KPOP Demons Hunter</div>
+        <div class="names-title">Coraline</div>
+        <div class="names-title">Lilo and Stitch</div>
+    </div>
+    </div>
+
+    <div class="shopping-card-container">
+        <div class="cards-wrapper">
+            <template for:each={products} for:item="product">
+                <div key={product.id} class="product-card">
+                    <div class="image-container">
+                        <img src={product.imageUrl} alt={product.name} class="product-image" />
+                    </div>
+                    
+                    <button class="add-to-bag-btn" onclick={handleAddToBag} data-id={product.id}>
+                        ADD TO BAG
+                    </button>
+                    
+                    <div class="product-details">
+                        <h3 class="product-name">{product.name}</h3>
+                        
+                        <div class="price-container">
+                            <template if:true={product.isOnSale}>
+                                <span class="sale-price">${product.salePrice}</span>
+                                <span class="original-price">${product.originalPrice}</span>
+                            </template>
+                            <template if:false={product.isOnSale}>
+                                <span class="regular-price">${product.price}</span>
+                            </template>
+                        </div>
+                        
+                        <template if:true={product.isOnSale}>
+                            <div class="badges">
+                                <span class="discount-badge">{product.discountPercent}% Off</span>
+                                <span class="early-access-badge">Black Friday Early Access</span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- CART MODAL -->
+    <template if:true={isCartOpen}>
+        <div class="cart-backdrop" onclick={closeCart}></div>
+
+        <div class="cart-modal">
+            <h2>Your Cart</h2>
+
+            <template if:true={cartItems.length}>
+                <template for:each={cartItems} for:item="item">
+                    <div key={item.id} class="cart-item">
+                        <img src={item.imageUrl} class="cart-img"/>
+
+                        <div class="cart-info">
+                            <div class="cart-name">{item.name}</div>
+                            <div class="cart-price">${item.price}</div>
+                        </div>
+
+                        <button class="remove-btn" data-id={item.id} onclick={removeFromCart}>
+                            Remove
+                        </button>
+                    </div>
+                </template>
+
+                <!-- Total Amount -->
+                <div class="cart-total">
+                    <strong>Total: ${totalAmount}</strong>
+                </div>
+
+                <!-- Place Order Button -->
+                <button class="place-order-btn" onclick={handlePlaceOrder}>
+                    Place Order
+                </button>
+            </template>
+
+            <template if:false={cartItems.length}>
+                <p>Your cart is empty.</p>
+            </template>
+        </div>
+    </template>
+
+    <!-- ORDER SUCCESS POPUP -->
+    <template if:true={isOrderSuccessPopupOpen}>
+        <div class="success-backdrop" onclick={closeSuccessPopup}></div>
+        
+        <div class="success-popup">
+            <div class="success-icon">✓</div>
+            <h2>Order Placed Successfully!</h2>
+            <p class="success-message">Thank you for your purchase!</p>
+            
+            <div class="order-summary">
+                <p><strong>Items Ordered:</strong> {orderDetails.itemCount}</p>
+                <p><strong>Total Amount:</strong> ${orderDetails.totalAmount}</p>
+                <div class="order-items">
+                    <p><strong>Products:</strong></p>
+                    <ul>
+                        <template for:each={orderDetails.items} for:item="itemName">
+                            <li key={itemName}>{itemName}</li>
+                        </template>
+                    </ul>
+                </div>
+            </div>
+            
+            <p class="confirmation-text">{orderDetails.message}</p>
+            
+            <button class="close-success-btn" onclick={closeSuccessPopup}>
+                Continue Shopping
+            </button>
+        </div>
+    </template>
+
+</template>

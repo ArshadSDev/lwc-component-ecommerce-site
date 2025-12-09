@@ -1,0 +1,59 @@
+.eyebrow-container {
+    background: #CDCDCD;
+    color: #000;
+    font-family: Roboto, Arial, sans-serif;
+}
+.eyebrow-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 6px 12px;
+    position: relative;
+}
+.track {
+    display: flex;
+    width: 600px;
+    overflow: hidden;
+}
+.carousel-item {
+    min-width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.carousel-item.active, .carousel-item[aria-hidden="false"] {
+    display: flex;
+}
+.item-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+    line-height: 16px;
+    margin: 0;
+}
+.item-link {
+    margin-left: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    color: #000;
+}
+.nav {
+    background: transparent;
+    border: 0;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 6px 10px;
+}
+
+/* responsive tweaks */
+@media (max-width: 767px) {
+    .track {
+        width: 100%;
+    }
+    .item-text {
+        font-size: 12px;
+    }
+}

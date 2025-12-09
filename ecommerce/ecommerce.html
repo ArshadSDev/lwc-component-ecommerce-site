@@ -1,0 +1,14 @@
+<template>
+    <template if:true={products}>
+        <template for:each={products} for:item="prod">
+            <div key={prod.Id}>
+                <p>{prod.Name}</p>
+                <input type="number" min="1" value="1" data-id={prod.Id} onchange={handleQtyChange}/>
+                <p>Price: {prod.UnitPrice}</p>
+                <button data-id={prod.Id} onclick={orderProduct}>Order</button>
+            </div>
+        </template>
+    </template>
+
+    <p>{message}</p>
+</template>

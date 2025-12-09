@@ -1,0 +1,28 @@
+<template>
+<div class="eyebrow-container" role="region" aria-label="Eyebrow banner">
+<div class="eyebrow-inner">
+<button class="nav prev" title="Previous" onclick={prev} aria-label="Previous">
+&#10094;
+</button>
+
+
+<div class="track" data-id="track">
+<template for:each={itemsToShow} for:item="item">
+<div class="carousel-item" key={item.id} data-id={item.id} aria-hidden={item.hidden}>
+<p class="item-text">
+{item.text}
+<template if:true={item.href}>
+<a class="item-link" href={item.href} title={item.title} target="_self">{item.linkLabel}</a>
+</template>
+</p>
+</div>
+</template>
+</div>
+
+
+<button class="nav next" title="Next" onclick={next} aria-label="Next">
+&#10095;
+</button>
+</div>
+</div>
+</template>
